@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slang Deck • Изучай сленг</title>
+    <style>
+        /* =============================================
+           ПЕРЕМЕННЫЕ ДЛЯ ТЕМ
+           ============================================= */
+        :root {
+            --bg: #0b0c10;
+            --surface: #151622;
+            --surface-2: #1c1d2b;
+            --surface-3: #23253a;
+            --border: #23253a;
+            --border-2: #2d2f4a;
+            --text: #e0e0e0;
+            --text-muted: #7a7a9a;
+            --text-dim: #5a5a7a;
+            --text-faint: #3a3a5a;
+            --accent-cyan: #45f3ff;
+            --accent-purple: #a278ff;
+            --accent-cyan-soft: rgba(69, 243, 255, 0.1);
+            --accent-cyan-border: rgba(69, 243, 255, 0.2);
+            --accent-purple-soft: rgba(162, 120, 255, 0.1);
+            --accent-purple-border: rgba(162, 120, 255, 0.2);
+            --danger: #ff7a7a;
+            --danger-soft: rgba(255, 100, 100, 0.1);
+            --danger-border: rgba(255, 100, 100, 0.2);
+            --card-bg: linear-gradient(145deg, #151622, #11121c);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --progress-gradient: linear-gradient(90deg, #45f3ff, #a278ff);
+            --progress-glow: 0 0 10px rgba(69, 243, 255, 0.5);
+            --title-gradient: linear-gradient(135deg, #45f3ff, #a278ff);
+            --title-glow: rgba(69, 243, 255, 0.1);
+        }
+
+        html[data-theme="light"] {
+            --bg: #f2f3f8;
+            --surface: #ffffff;
+            --surface-2: #f7f8fc;
+            --surface-3: #eceef6;
+            --border: #e2e4ef;
+            --border-2: #d0d3e2;
+            --text: #1a1a2e;
+            --text-muted: #6b6b85;
+            --text-dim: #8888a0;
+            --text-faint: #b0b0c0;
+            --accent-cyan: #0891b2;
+            --accent-purple: #7c3aed;
+            --accent-cyan-soft: rgba(8, 145, 178, 0.08);
+            --accent-cyan-border: rgba(8, 145, 178, 0.25);
+            --accent-purple-soft: rgba(124, 58, 237, 0.08);
+            --accent-purple-border: rgba(124, 58, 237, 0.25);
+            --danger: #dc2626;
+            --danger-soft: rgba(220, 38, 38, 0.08);
+            --danger-border: rgba(220, 38, 38, 0.2);
+            --card-bg: linear-gradient(145deg, #ffffff, #f7f8fc);
+            --shadow: 0 10px 30px rgba(100, 100, 150, 0.12);
+            --shadow-soft: 0 4px 20px rgba(100, 100, 150, 0.1);
+            --progress-gradient: linear-gradient(90deg, #0891b2, #7c3aed);
+            --progress-glow: 0 0 10px rgba(8, 145, 178, 0.4);
+            --title-gradient: linear-gradient(135deg, #0891b2, #7c3aed);
+            --title-glow: rgba(8, 145, 178, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 2rem 1rem;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            position: relative;
+        }
+
+        /* =============================================
+           КНОПКА ПЕРЕКЛЮЧЕНИЯ ТЕМЫ
+           ============================================= */
+        .theme-toggle {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent-cyan);
+            transform: rotate(20deg) scale(1.08);
+            box-shadow: 0 0 20px var(--accent-cyan-soft);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            background: var(--title-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.3rem;
+            text-shadow: 0 0 20px var(--title-glow);
+            transition: 0.4s ease;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            transition: 0.4s ease;
+        }
+
+        .subtitle span {
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        /* СТАТИСТИКА */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 1.2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            box-shadow: var(--shadow-soft);
+            transition: 0.4s ease;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            transition: 0.4s ease;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        /* КАРТОЧКА */
+        .card-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            width: 100%;
+            max-width: 550px;
+            min-height: 300px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            user-select: none;
+            box-shadow: var(--shadow);
+        }
+
+        .card:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 30px var(--accent-cyan-soft);
+            transform: translateY(-2px);
+        }
+
+        .card .word {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+            word-break: break-word;
+            transition: 0.4s ease;
+        }
+
+        html[data-theme="dark"] .card .word {
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .card .meaning {
+            font-size: 1.5rem;
+            color: var(--accent-purple);
+            display: none;
+            font-weight: 600;
+            transition: 0.4s ease;
+        }
+
+        .card .example {
+            font-size: 1rem;
+            color: var(--text-dim);
+            font-style: italic;
+            margin-top: 0.8rem;
+            display: none;
+        }
+
+        .card .explanation {
+            font-size: 0.9rem;
+            color: var(--accent-cyan);
+            margin-top: 0.8rem;
+            display: none;
+            max-width: 100%;
+            background: var(--accent-cyan-soft);
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: 0.4s ease;
+        }
+
+        .card .hint {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-top: 1.5rem;
+        }
+
+        .card.flipped .meaning,
+        .card.flipped .example,
+        .card.flipped .explanation {
+            display: block;
+        }
+
+        .card.flipped .word {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--accent-purple);
+        }
+
+        .card .status-badge {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            background: var(--surface-3);
+            color: var(--text-muted);
+            transition: 0.3s;
+        }
+
+        .card.learned .status-badge {
+            background: var(--accent-cyan-soft);
+            color: var(--accent-cyan);
+            border: 1px solid var(--accent-cyan-border);
+        }
+
+        .card.learned {
+            border-color: var(--accent-cyan-border);
+        }
+
+        .card .delete-btn {
+            position: absolute;
+            top: 12px;
+            left: 16px;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            background: var(--danger-soft);
+            color: var(--danger);
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            display: none;
+        }
+
+        .card .delete-btn:hover {
+            background: var(--danger-border);
+        }
+
+        .card.user-word .delete-btn {
+            display: block;
+        }
+
+        /* КНОПКИ УПРАВЛЕНИЯ */
+        .controls {
+            display: flex;
+            gap: 0.7rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .controls button {
+            background: var(--surface-3);
+            border: 1px solid transparent;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            color: var(--text);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .controls button:hover {
+            background: var(--surface-2);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .controls button.primary {
+            background: var(--accent-cyan);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        html[data-theme="dark"] .controls button.primary {
+            color: #0b0c10;
+        }
+
+        .controls button.primary:hover {
+            filter: brightness(1.1);
+        }
+
+        .controls button.danger {
+            background: var(--danger-soft);
+            color: var(--danger);
+        }
+
+        .controls button.danger:hover {
+            background: var(--danger-border);
+            border-color: var(--danger);
+        }
+
+        .controls button.green {
+            background: var(--accent-cyan-soft);
+            color: var(--accent-cyan);
+        }
+
+        .controls button.green:hover {
+            background: var(--accent-cyan-border);
+            border-color: var(--accent-cyan);
+        }
+
+        /* ФОРМА ДОБАВЛЕНИЯ СЛОВА */
+        .add-section {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+            transition: 0.4s ease;
+        }
+
+        .add-section h3 {
+            color: var(--accent-purple);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .add-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+
+        .add-form input,
+        .add-form textarea {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.7rem 1rem;
+            color: var(--text);
+            font-size: 0.95rem;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        .add-form input:focus,
+        .add-form textarea:focus {
+            border-color: var(--accent-purple);
+            outline: none;
+            background: var(--surface-2);
+            box-shadow: 0 0 10px var(--accent-purple-soft);
+        }
+
+        .add-form input::placeholder,
+        .add-form textarea::placeholder {
+            color: var(--text-dim);
+        }
+
+        .add-form textarea {
+            resize: vertical;
+            min-height: 50px;
+        }
+
+        .add-form .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .add-form .add-btn {
+            grid-column: 1 / -1;
+            background: var(--accent-purple);
+            color: #fff;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 0.3rem;
+        }
+
+        .add-form .add-btn:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 0 20px var(--accent-purple-border);
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tabs button {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .tabs button:hover {
+            border-color: var(--accent-cyan);
+            color: var(--text);
+        }
+
+        .tabs button.active {
+            background: var(--accent-cyan);
+            color: #fff;
+            border-color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        html[data-theme="dark"] .tabs button.active {
+            color: #0b0c10;
+        }
+
+        /* СПИСОК СЛОВ */
+        .word-list {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            transition: 0.4s ease;
+        }
+
+        .word-list h3 {
+            margin-bottom: 1rem;
+            color: var(--accent-purple);
+            font-size: 1.1rem;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 0.6rem;
+        }
+
+        .word-item {
+            background: var(--surface-2);
+            padding: 0.5rem 0.8rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid transparent;
+            position: relative;
+            color: var(--text);
+        }
+
+        .word-item:hover {
+            border-color: var(--accent-cyan);
+            background: var(--surface-3);
+        }
+
+        .word-item .check {
+            color: var(--accent-cyan);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .word-item .uncheck {
+            color: var(--text-faint);
+        }
+
+        .word-item.learned {
+            background: var(--accent-cyan-soft);
+            border-color: var(--accent-cyan-border);
+        }
+
+        .word-item.learned:hover {
+            border-color: var(--accent-cyan);
+        }
+
+        .word-item .item-delete {
+            color: var(--danger-soft);
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-left: 0.3rem;
+            transition: 0.2s;
+        }
+
+        .word-item .item-delete:hover {
+            color: var(--danger);
+        }
+
+        .word-item.user-word {
+            border-color: var(--accent-purple-border);
+        }
+
+        /* ПРОГРЕСС-БАР */
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: var(--surface-3);
+            border-radius: 4px;
+            margin: 1rem 0 2rem 0;
+            overflow: hidden;
+            transition: 0.4s ease;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--progress-gradient);
+            border-radius: 4px;
+            transition: width 0.5s ease, background 0.4s ease;
+            width: 0%;
+            box-shadow: var(--progress-glow);
+        }
+
+        /* ГОРЯЧИЕ КЛАВИШИ (ИНТЕРАКТИВНЫЕ) */
+        .shortcuts-info {
+            text-align: center;
+            color: var(--text-faint);
+            font-size: 0.8rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .shortcut-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--surface-2);
+            padding: 0.4rem 0.8rem;
+            border-radius: 30px;
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .shortcut-group:hover {
+            border-color: var(--accent-cyan);
+            background: var(--surface-3);
+            transform: translateY(-1px);
+        }
+
+        .shortcut-group:active {
+            transform: translateY(1px);
+        }
+
+        .shortcuts-info kbd {
+            background: var(--surface-3);
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            border: 1px solid var(--border-2);
+            border-bottom: 2px solid var(--border-2);
+            font-family: monospace;
+            display: inline-block;
+            pointer-events: none;
+        }
+
+        .empty-message {
+            color: var(--text-dim);
+            text-align: center;
+            padding: 1rem 0;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-cyan-soft);
+            color: var(--accent-cyan);
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+            border: 1px solid var(--accent-cyan-border);
+            z-index: 999;
+            backdrop-filter: blur(10px);
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        .toast.error {
+            background: var(--danger-soft);
+            color: var(--danger);
+            border-color: var(--danger-border);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-faint);
+            font-size: 0.75rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 600px) {
+            .add-form {
+                grid-template-columns: 1fr;
+            }
+            .add-form .full-width {
+                grid-column: 1;
+            }
+            .card .word {
+                font-size: 2rem;
+            }
+            .stats {
+                flex-wrap: wrap;
+                gap: 0.8rem;
+            }
+            .word-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+            .controls button {
+                font-size: 0.8rem;
+                padding: 0.5rem 1rem;
+            }
+            .tabs button {
+                font-size: 0.8rem;
+                padding: 0.4rem 1rem;
+            }
+            .theme-toggle {
+                width: 38px;
+                height: 38px;
+                font-size: 1.1rem;
+            }
+            .shortcuts-info {
+                gap: 0.6rem;
+            }
+            .shortcut-group {
+                padding: 0.3rem 0.6rem;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- КНОПКА ПЕРЕКЛЮЧЕНИЯ ТЕМЫ -->
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Переключить тему">🌙</button>
+
+        <h1>🎴 SLANG DECK</h1>
+        <p class="subtitle">tap to flip • learn slang</p>
+
+        <!-- СТАТИСТИКА -->
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="totalCount">0</div>
+                <div class="stat-label">Всего слов</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="learnedCount">0</div>
+                <div class="stat-label">Выучено</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="progressPercent">0%</div>
+                <div class="stat-label">Прогресс</div>
+            </div>
+        </div>
+
+        <!-- ПРОГРЕСС-БАР -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="active" onclick="switchTab('study')" id="tabStudy">📚 Изучать</button>
+            <button onclick="switchTab('add')" id="tabAdd">➕ Добавить слово</button>
+        </div>
+
+        <!-- ВКЛАДКА "ИЗУЧАТЬ" -->
+        <div id="studyTab">
+            <div class="card-container">
+                <div class="card" id="card" onclick="flipCard()">
+                    <span class="status-badge" id="statusBadge">✧ новое</span>
+                    <button class="delete-btn" id="deleteBtn" onclick="event.stopPropagation(); deleteCurrentWord()">✕</button>
+                    <div class="word" id="wordDisplay">слово</div>
+                    <div class="meaning" id="meaningDisplay">значение</div>
+                    <div class="example" id="exampleDisplay">"пример"</div>
+                    <div class="explanation" id="explanationDisplay">💡 пояснение</div>
+                    <div class="hint">👆 нажми, чтобы перевернуть</div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button onclick="prevWord()">◀ Назад</button>
+                <button onclick="nextWord()">Вперёд ▶</button>
+                <button class="primary" onclick="toggleLearned()">⭐ Выучил</button>
+                <button onclick="resetAll()" class="danger">↺ Сброс</button>
+            </div>
+
+            <!-- ТЕПЕРЬ ПОДСКАЗКИ КЛИКАБЕЛЬНЫЕ -->
+            <div class="shortcuts-info">
+                <div class="shortcut-group" onclick="prevWord()" title="Назад">
+                    <kbd>←</kbd> <span>назад</span>
+                </div>
+                <div class="shortcut-group" onclick="nextWord()" title="Вперёд">
+                    <kbd>→</kbd> <span>вперёд</span>
+                </div>
+                <div class="shortcut-group" onclick="flipCard()" title="Перевернуть карточку">
+                    <kbd>пробел</kbd> <span>перевернуть</span>
+                </div>
+                <div class="shortcut-group" onclick="toggleLearned()" title="Выучить слово (нажми или клавишу L)">
+                    <kbd>L</kbd> <span>выучить</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ВКЛАДКА "ДОБАВИТЬ СЛОВО" -->
+        <div id="addTab" style="display: none;">
+            <div class="add-section">
+                <h3>✏️ Добавь своё слово</h3>
+                <div class="add-form">
+                    <input type="text" id="newWord" placeholder="Слово (например: vibe)" class="full-width">
+                    <input type="text" id="newMeaning" placeholder="Перевод (например: атмосфера)">
+                    <input type="text" id="newExample" placeholder="Пример (например: This place has good vibes)">
+                    <textarea id="newExplanation" placeholder="Пояснение (например: 💡 Общее ощущение от места)"></textarea>
+                    <button class="add-btn" onclick="addUserWord()">➕ Добавить слово</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- СПИСОК ВСЕХ СЛОВ -->
+        <div class="word-list">
+            <h3>📖 Все слова (нажми на слово, чтобы перейти)</h3>
+            <div class="word-grid" id="wordGrid"></div>
+        </div>
+
+        <footer>Slang Deck • добавляй свои слова и учи их!</footer>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // =============================================
+        // БАЗА ДАННЫХ СЛЕНГА (50 слов)
+        // =============================================
+        const BASE_SLANG = [
+            { word: "slay", meaning: "сделать отлично, 'убить'", example: "You slayed that presentation!", explanation: "💡 Когда кто-то сделал что-то очень хорошо." },
+            { word: "no cap", meaning: "без вранья, серьёзно", example: "I finished all homework, no cap.", explanation: "💡 Означает, что ты говоришь правду." },
+            { word: "bet", meaning: "договорились, точно", example: "We meet at 6? — Bet!", explanation: "💡 Неформальное согласие." },
+            { word: "mid", meaning: "так себе, посредственный", example: "The movie was mid, don't watch it.", explanation: "💡 Когда что-то не впечатляет." },
+            { word: "extra", meaning: "чересчур, переигрывает", example: "She's so extra about her birthday.", explanation: "💡 О человеке, который слишком эмоционален." },
+            { word: "drip", meaning: "стильная одежда, крутой образ", example: "Look at his sneakers — that's drip.", explanation: "💡 Очень стильный наряд." },
+            { word: "ghosting", meaning: "исчезновение без объяснений", example: "He ghosted me after two dates.", explanation: "💡 Когда человек перестаёт отвечать." },
+            { word: "lit", meaning: "круто, отлично (о событии)", example: "The concert was lit!", explanation: "💡 Очень весёлая и классная вечеринка." },
+            { word: "simp", meaning: "парень, который слишком угождает", example: "He bought her flowers again, what a simp.", explanation: "💡 Парень, который слишком старается понравиться." },
+            { word: "FOMO", meaning: "страх пропустить событие", example: "I have FOMO about the party tonight.", explanation: "💡 Fear Of Missing Out — боязнь пропустить что-то интересное." },
+            { word: "GOAT", meaning: "величайший всех времён", example: "Michael Jordan is the GOAT.", explanation: "💡 Greatest Of All Time — лучший в истории." },
+            { word: "flex", meaning: "хвастаться, показывать", example: "He's flexing his new car.", explanation: "💡 Демонстрировать что-то, чтобы впечатлить." },
+            { word: "salty", meaning: "обиженный, злой", example: "Why are you so salty? I won fair.", explanation: "💡 Когда человек злится из-за проигрыша." },
+            { word: "shook", meaning: "в шоке, удивлён", example: "I was shook when I saw the news.", explanation: "💡 Очень удивлён или напуган." },
+            { word: "tea", meaning: "сплетни, новости", example: "Spill the tea! What happened?", explanation: "💡 Слухи или интересная информация." },
+            { word: "vibe", meaning: "атмосфера, настроение", example: "This place has good vibes.", explanation: "💡 Общее ощущение от места или человека." },
+            { word: "cringe", meaning: "стыдно, неловко", example: "That video is so cringe.", explanation: "💡 Вызывает чувство стыда или неловкости." },
+            { word: "sus", meaning: "подозрительный", example: "He's acting sus, I don't trust him.", explanation: "💡 Сокращение от suspicious — подозрительный." },
+            { word: "lowkey", meaning: "скрытно, потихоньку", example: "I lowkey want to go home.", explanation: "💡 Не очень явно, скрыто." },
+            { word: "highkey", meaning: "очень явно, открыто", example: "I highkey love this song.", explanation: "💡 Очень явно, абсолютно точно." },
+            { word: "chill", meaning: "расслабляться, спокойный", example: "Let's just chill at home today.", explanation: "💡 Отдыхать, не напрягаться." },
+            { word: "hang out", meaning: "тусоваться, встречаться", example: "Do you want to hang out later?", explanation: "💡 Проводить время вместе." },
+            { word: "bail", meaning: "свалить, уйти", example: "I need to bail, it's late.", explanation: "💡 Быстро уйти или отменить планы." },
+            { word: "crush", meaning: "симпатия, влюблённость", example: "I have a crush on my classmate.", explanation: "💡 Человек, который тебе нравится." },
+            { word: "dope", meaning: "круто, отлично", example: "That jacket is dope!", explanation: "💡 Очень крутой, классный." },
+            { word: "fire", meaning: "очень круто, горячо", example: "This song is fire!", explanation: "💡 Невероятно круто, качественно." },
+            { word: "hype", meaning: "ажиотаж, шум", example: "The hype around this game is huge.", explanation: "💡 Большой интерес или шумиха." },
+            { word: "shade", meaning: "колкость, неуважение", example: "She threw shade at her ex.", explanation: "💡 Скрытое оскорбление или насмешка." },
+            { word: "snack", meaning: "привлекательный человек", example: "Look at him, he's a snack!", explanation: "💡 Очень симпатичный человек." },
+            { word: "W", meaning: "победа, успех", example: "We won the game — big W!", explanation: "💡 Победа или успех (от 'win')." },
+            { word: "L", meaning: "поражение, неудача", example: "I took an L on that test.", explanation: "💡 Проигрыш или неудача (от 'loss')." },
+            { word: "stan", meaning: "быть фанатом, поддерживать", example: "I stan this artist so much.", explanation: "💡 Быть очень преданным фанатом." },
+            { word: "glow up", meaning: "преобразиться, похорошеть", example: "She had a huge glow up.", explanation: "💡 Стать лучше внешне или внутренне." },
+            { word: "main character", meaning: "главный герой, уверенность", example: "I feel like the main character today.", explanation: "💡 Чувствовать себя главным героем жизни." },
+            { word: "unalive", meaning: "убить (эвфемизм)", example: "He almost unalived himself in the game.", explanation: "💡 Смягчённое слово для 'убить'." },
+            { word: "iykyk", meaning: "если знаешь, то знаешь", example: "The party was insane, iykyk.", explanation: "💡 If You Know You Know — если знаешь, поймёшь." },
+            { word: "TL;DR", meaning: "кратко, если коротко", example: "TL;DR: I passed the exam.", explanation: "💡 Too Long; Didn't Read — краткое содержание." },
+            { word: "delulu", meaning: "живущий в иллюзиях", example: "She's delulu if she thinks that.", explanation: "💡 От 'delusional' — человек в своих фантазиях." },
+            { word: "era", meaning: "этап жизни, период", example: "I'm in my study era now.", explanation: "💡 Определённый период в жизни." },
+            { word: "understood the assignment", meaning: "справился на все 100", example: "She understood the assignment.", explanation: "💡 Сделал всё идеально, как надо." },
+            { word: "rent-free", meaning: "не выходит из головы", example: "This song lives rent-free in my head.", explanation: "💡 Когда что-то постоянно в мыслях." },
+            { word: "copium", meaning: "самоутешение, оправдание", example: "That's pure copium, man.", explanation: "💡 Когда человек оправдывает своё поражение." },
+            { word: "bussin'", meaning: "очень вкусно, отлично", example: "This food is bussin'!", explanation: "💡 Что-то невероятно вкусное." },
+            { word: "hit different", meaning: "особенное, впечатляющее", example: "This song hits different at night.", explanation: "💡 Что-то, что ощущается иначе, по-особенному." },
+            { word: "period", meaning: "это факт, точка", example: "He's the best player, period.", explanation: "💡 Утверждение, с которым не поспоришь." },
+            { word: "and I oop", meaning: "ой, я ошибся", example: "Oops, I dropped it — and I oop.", explanation: "💡 Реакция на небольшую неловкость." },
+            { word: "OK boomer", meaning: "ладно, дед (отмашка)", example: "OK boomer, times have changed.", explanation: "💡 Ответ старшему поколению на устаревшие взгляды." },
+            { word: "pog", meaning: "вау, круто (в играх)", example: "Pog, we won the round!", explanation: "💡 Выражение восторга в игровом сообществе." },
+            { word: "based", meaning: "круто, правильно (о мнении)", example: "Your opinion is based.", explanation: "💡 Согласие с чьим-то мнением." },
+            { word: "cope", meaning: "справляться, терпеть", example: "I can't cope with this stress.", explanation: "💡 Справляться с трудностями или стрессом." }
+        ];
+
+        // =============================================
+        // ЛОГИКА ПРИЛОЖЕНИЯ
+        // =============================================
+
+        let currentIndex = 0;
+        let isFlipped = false;
+        let allWords = [];
+        let learned = {};
+
+        // =============================================
+        // ТЕМА (СВЕТЛАЯ / ТЁМНАЯ)
+        // =============================================
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            const btn = document.getElementById('themeToggle');
+            if (btn) {
+                btn.textContent = theme === 'dark' ? '🌙' : '☀️';
+                btn.title = theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему';
+            }
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme') || 'dark';
+            const next = current === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            localStorage.setItem('slang_theme', next);
+        }
+
+        function loadTheme() {
+            const saved = localStorage.getItem('slang_theme');
+            const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+            const theme = saved || (prefersLight ? 'light' : 'dark');
+            applyTheme(theme);
+        }
+
+        // =============================================
+        // ДАННЫЕ
+        // =============================================
+        function loadData() {
+            const savedWords = localStorage.getItem('slang_user_words');
+            if (savedWords) {
+                allWords = JSON.parse(savedWords);
+            } else {
+                allWords = JSON.parse(JSON.stringify(BASE_SLANG));
+            }
+
+            const savedLearned = localStorage.getItem('slang_learned_50');
+            if (savedLearned) {
+                learned = JSON.parse(savedLearned);
+            } else {
+                learned = {};
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('slang_user_words', JSON.stringify(allWords));
+            localStorage.setItem('slang_learned_50', JSON.stringify(learned));
+        }
+
+        function getCurrentWord() {
+            return allWords[currentIndex] || null;
+        }
+
+        function isWordLearned(index) {
+            return learned[index] === true;
+        }
+
+        function renderCard() {
+            const word = getCurrentWord();
+            if (!word) {
+                document.getElementById('wordDisplay').textContent = 'Нет слов';
+                document.getElementById('meaningDisplay').textContent = 'Добавь свои слова!';
+                document.getElementById('exampleDisplay').textContent = '';
+                document.getElementById('explanationDisplay').textContent = 'Нажми "Добавить слово"';
+                return;
+            }
+
+            const isLearned = isWordLearned(currentIndex);
+            const isUserWord = currentIndex >= BASE_SLANG.length;
+
+            document.getElementById('wordDisplay').textContent = word.word;
+            document.getElementById('meaningDisplay').textContent = word.meaning;
+            document.getElementById('exampleDisplay').textContent = `"${word.example || ''}"`;
+            document.getElementById('explanationDisplay').textContent = word.explanation || '';
+
+            const card = document.getElementById('card');
+            const badge = document.getElementById('statusBadge');
+            const deleteBtn = document.getElementById('deleteBtn');
+
+            if (isFlipped) {
+                card.classList.add('flipped');
+            } else {
+                card.classList.remove('flipped');
+            }
+
+            if (isLearned) {
+                card.classList.add('learned');
+                badge.textContent = '✅ выучено';
+            } else {
+                card.classList.remove('learned');
+                badge.textContent = '✧ новое';
+            }
+
+            if (isUserWord) {
+                card.classList.add('user-word');
+                deleteBtn.style.display = 'block';
+            } else {
+                card.classList.remove('user-word');
+                deleteBtn.style.display = 'none';
+            }
+
+            updateStats();
+            renderWordList();
+        }
+
+        function flipCard() {
+            if (allWords.length === 0) return;
+            isFlipped = !isFlipped;
+            renderCard();
+        }
+
+        function nextWord() {
+            if (allWords.length === 0) return;
+            isFlipped = false;
+            currentIndex = (currentIndex + 1) % allWords.length;
+            renderCard();
+        }
+
+        function prevWord() {
+            if (allWords.length === 0) return;
+            isFlipped = false;
+            currentIndex = (currentIndex - 1 + allWords.length) % allWords.length;
+            renderCard();
+        }
+
+        function toggleLearned() {
+            if (allWords.length === 0) return;
+            learned[currentIndex] = !learned[currentIndex];
+            saveData();
+            isFlipped = false;
+            renderCard();
+            showToast(learned[currentIndex] ? '✅ Слово выучено!' : '↺ Отмечено как невыученное');
+        }
+
+        function goToWord(index) {
+            if (index < 0 || index >= allWords.length) return;
+            isFlipped = false;
+            currentIndex = index;
+            renderCard();
+            document.querySelector('.card-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetAll() {
+            if (!confirm('Сбросить весь прогресс и удалить все добавленные слова?')) return;
+            allWords = JSON.parse(JSON.stringify(BASE_SLANG));
+            learned = {};
+            currentIndex = 0;
+            isFlipped = false;
+            saveData();
+            renderCard();
+            showToast('🔄 Прогресс сброшен');
+        }
+
+        function updateStats() {
+            const total = allWords.length;
+            const learnedCount = Object.keys(learned).filter(k => learned[k]).length;
+            const percent = total > 0 ? Math.round((learnedCount / total) * 100) : 0;
+
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('learnedCount').textContent = learnedCount;
+            document.getElementById('progressPercent').textContent = percent + '%';
+            document.getElementById('progressFill').style.width = percent + '%';
+        }
+
+        function renderWordList() {
+            const grid = document.getElementById('wordGrid');
+            grid.innerHTML = '';
+
+            if (allWords.length === 0) {
+                grid.innerHTML = '<div class="empty-message">📭 Нет слов. Добавь свои!</div>';
+                return;
+            }
+
+            allWords.forEach((item, index) => {
+                const isLearned = isWordLearned(index);
+                const isUserWord = index >= BASE_SLANG.length;
+
+                const div = document.createElement('div');
+                div.className = 'word-item' + (isLearned ? ' learned' : '') + (isUserWord ? ' user-word' : '');
+                div.innerHTML = `
+                    <span>${item.word}</span>
+                    <span>
+                        <span class="${isLearned ? 'check' : 'uncheck'}">${isLearned ? '✅' : '○'}</span>
+                        ${isUserWord ? '<span class="item-delete" onclick="event.stopPropagation(); deleteUserWord(' + index + ')">✕</span>' : ''}
+                    </span>
+                `;
+                div.onclick = () => goToWord(index);
+                grid.appendChild(div);
+            });
+        }
+
+        function addUserWord() {
+            const wordInput = document.getElementById('newWord');
+            const meaningInput = document.getElementById('newMeaning');
+            const exampleInput = document.getElementById('newExample');
+            const explanationInput = document.getElementById('newExplanation');
+
+            const word = wordInput.value.trim();
+            const meaning = meaningInput.value.trim();
+            const example = exampleInput.value.trim();
+            const explanation = explanationInput.value.trim();
+
+            if (!word || !meaning) {
+                showToast('⚠️ Заполни слово и перевод!', true);
+                return;
+            }
+
+            const exists = allWords.some(w => w.word.toLowerCase() === word.toLowerCase());
+            if (exists) {
+                showToast('⚠️ Такое слово уже есть в списке!', true);
+                return;
+            }
+
+            const newWord = {
+                word: word,
+                meaning: meaning,
+                example: example || 'Пример не указан',
+                explanation: explanation || '💡 Добавь пояснение'
+            };
+
+            allWords.push(newWord);
+            currentIndex = allWords.length - 1;
+            isFlipped = false;
+            saveData();
+            renderCard();
+
+            wordInput.value = '';
+            meaningInput.value = '';
+            exampleInput.value = '';
+            explanationInput.value = '';
+
+            showToast('✅ Слово "' + word + '" добавлено!');
+        }
+
+        function deleteUserWord(index) {
+            if (index < BASE_SLANG.length) {
+                showToast('⚠️ Нельзя удалить базовое слово', true);
+                return;
+            }
+
+            if (!confirm('Удалить слово "' + allWords[index].word + '"?')) return;
+
+            allWords.splice(index, 1);
+            delete learned[index];
+            const newLearned = {};
+            let newIndex = 0;
+            for (let i = 0; i < allWords.length; i++) {
+                if (learned[i] !== undefined) {
+                    newLearned[newIndex] = learned[i];
+                }
+                newIndex++;
+            }
+            learned = newLearned;
+
+            if (currentIndex >= allWords.length) {
+                currentIndex = allWords.length - 1;
+            }
+            if (currentIndex < 0) currentIndex = 0;
+
+            saveData();
+            renderCard();
+            showToast('🗑️ Слово удалено');
+        }
+
+        function deleteCurrentWord() {
+            deleteUserWord(currentIndex);
+        }
+
+        function switchTab(tab) {
+            document.getElementById('studyTab').style.display = tab === 'study' ? 'block' : 'none';
+            document.getElementById('addTab').style.display = tab === 'add' ? 'block' : 'none';
+
+            document.getElementById('tabStudy').className = tab === 'study' ? 'active' : '';
+            document.getElementById('tabAdd').className = tab === 'add' ? 'active' : '';
+        }
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast show' + (isError ? ' error' : '');
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // =============================================
+        // ЗАПУСК
+        // =============================================
+        loadTheme();
+        loadData();
+        renderCard();
+
+        // Обработчик клавиатуры (добавлена поддержка русской раскладки)
+        document.addEventListener('keydown', (e) => {
+            // Игнорируем, если фокус в поле ввода
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+            if (e.key === 'ArrowRight') nextWord();
+            if (e.key === 'ArrowLeft') prevWord();
+            if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                flipCard();
+            }
+            
+            // Поддержка английской 'L' и русской 'д' (которая на той же клавише)
+            if (e.key.toLowerCase() === 'l' || e.key.toLowerCase() === 'д') {
+                toggleLearned();
+            }
+        });
+
+        console.log('🗣️ Slang Deck загружены!');
+        console.log('📖 Всего слов:', allWords.length);
+        console.log('💡 Управление: ← → пробел L (или клик по подсказкам)');
+        console.log('🌓 Тема переключается кнопкой в правом верхнем углу');
+    </script>
+</body>
+</html>
